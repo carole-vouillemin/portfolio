@@ -1,0 +1,29 @@
+body { font-family: "DM Sans", system-ui, sans-serif; line-height: 1.45; }
+main .page-content-wrapper > section { width: 100%; min-width: 0; }
+nav a[aria-current="page"] { color: var(--primary); }
+.project-slider, .testimonial-slider { width: 100%; min-width: 0; overflow: hidden; }
+.swiper-wrapper { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.swiper-slide { flex: 0 0 min(85%, 29rem); scroll-snap-align: start; min-width: 0; }
+.project-slider-action-btn button, .testimonial-slider-action-btn button { border: 1px solid #334553; color: white; background: #111b23; border-radius: 50%; width: 2.5rem; height: 2.5rem; font-size: 1.4rem; }
+.la-angle-right::before, .la-arrow-right::before { content: "›"; font-style: normal; }
+.hero-area .hero-content-bottom { flex-direction: column; }
+.hero-area .hero-content-bottom .hero-content { width: 100%; }
+.hero-area .hero-content-bottom .hero-map-wrap { max-width: none; height: auto; }
+.hero-area .hero-content-bottom .hero-map-wrap .hero-map-top { padding: .65rem 1rem; flex-wrap: wrap; }
+.hero-area .hero-content-bottom .hero-content p { font-size: 1rem; line-height: 1.5; }
+.section-title { font-size: 2rem; color: var(--heading); margin: 0 0 1rem; }
+@media (max-width: 1439px) {
+  body .sticky-sidebar { position: static; width: auto; height: auto; margin: 1rem; border: 1px solid #22303b; }
+  body .sticky-sidebar::before, body .sticky-sidebar .sidebar-me, body .sticky-sidebar .sidebar-bottom { display: none; }
+  body .sticky-sidebar .sticky-sidebar-inner, body .sticky-sidebar .sticky-sidebar-inner .sidebar-top, body .sticky-sidebar .sidebar-menu, body .sticky-sidebar .menu-lists { display: block; width: 100%; position: static; height: auto; padding: 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+  body .sticky-sidebar .menu-lists ul { display: flex; flex-flow: row wrap; justify-content: center; gap: .25rem; padding: .4rem; }
+  body .sticky-sidebar .menu-lists ul li { width: auto; margin: 0; }
+  body .sticky-sidebar .menu-lists ul li a { display: block; padding: .55rem .65rem; width: auto; height: auto; }
+  body .sticky-sidebar .menu-lists ul li a .title { display: inline; opacity: 1; position: static; font-size: 1rem; }
+  body .sticky-sidebar .menu-lists ul li a .icon { display: none; }
+  main .page-content-wrapper { width: 100%; margin: 0; padding-top: 0; }
+}
+@media (max-width: 809px) {
+  main { padding-top: 0; }
+}
+.swiper-wrapper::after { content: ""; flex: 0 0 max(0px, calc(100% - min(85%, 29rem) - 1rem)); }
