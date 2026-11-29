@@ -1,3 +1,44 @@
+.theme-ardoise {
+    --dark: #040404;
+
+    --primary: #00AAFF;
+
+    --heading: #F9F9F9;
+
+    --bodyColor: #8E8E8E;
+
+    --fond-section: #090f14;
+    --fond-carte: #0d1820;
+    --fond-accent: #11232e;
+
+    --gradient1: var(--fond-section);
+    --gradient2: var(--fond-accent);
+    --gradient3: var(--fond-accent);
+    --gradient4: var(--fond-section);
+    --gradient5: var(--fond-carte);
+    --gradient6: var(--fond-accent);
+    --gradient7: var(--fond-section);
+    --gradient8: var(--fond-carte);
+    --gradient9: var(--fond-carte);
+    --gradient10: var(--fond-carte);
+    --gradient11: var(--fond-section);
+    --gradient12: var(--fond-carte);
+    --gradient13: var(--fond-accent);
+    --gradient14: var(--fond-accent);
+    --gradient15: var(--fond-accent);
+    --gradient16: var(--fond-carte);
+    --gradient17: var(--fond-accent);
+    --gradient18: var(--fond-accent);
+}
+
+.theme-ardoise .sticky-sidebar .sticky-sidebar-inner .sidebar-bottom .copyright-text,
+.theme-ardoise .sticky-sidebar .sticky-sidebar-inner .sidebar-top .sidebar-logo .right #current-time {
+    background: var(--fond-accent);
+}
+.home-page .couverture-texte {
+    background: var(--fond-accent);
+}
+
 body { font-family: "DM Sans", system-ui, sans-serif; line-height: 1.45; }
 main .page-content-wrapper > section { width: 100%; min-width: 0; }
 nav a[aria-current="page"] { color: var(--primary); }

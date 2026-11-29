@@ -3,8 +3,7 @@ navigationPrincipale.innerHTML = `
   <ul>
     <li><a href="index.html"><span class="title">Accueil</span></a></li>
     <li><a href="projets.html"><span class="title">Projets</span></a></li>
-    <li><a href="a-propos.html"><span class="title">À propos</span></a></li>
-    <li><a href="certifications.html"><span class="title">Certifications</span></a></li>
+    <li><a href="a-propos.html"><span class="title">Parcours</span></a></li>
   </ul>
   <p class="titre-liens-externes" id="liens-externes">Liens externes</p>
   <ul aria-labelledby="liens-externes">
