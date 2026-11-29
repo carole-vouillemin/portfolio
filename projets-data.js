@@ -29,7 +29,7 @@ const projets = [
     "lien": "https://www.3001-lodyssee-dun-tango.fr"
   },
   {
-    "titre": "Lancement du produit Lumion 2023 : mailing & communication digitale",
+    "titre": "Lancement de produit Lumion 2023",
     "categorie": "Marketing & chef de projet",
     "annee": "2023",
     "image": "assets/bf41d369-lumion-2024-carole-vouillemin.webp",
