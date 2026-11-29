@@ -211,8 +211,8 @@ nav a[aria-current="page"] { color: var(--primary); }
   font-size: clamp(1.3rem, 2vw, 2.5rem);
   line-height: 1.15;
 }
-.fiche-bip { padding: clamp(1.25rem, 4vw, 4rem); }
-.fiche-bip p { max-width: 72ch; font-size: 1.1rem; line-height: 1.65; }
+.fiche-bip, .fiche-projet { padding: clamp(1.25rem, 4vw, 4rem); }
+.fiche-bip p, .fiche-projet p { max-width: 72ch; font-size: 1.1rem; line-height: 1.65; }
 
 #carrier-hvac .img-box img {
   width: 100%;
@@ -308,3 +308,11 @@ nav a[aria-current="page"] { color: var(--primary); }
   .testimonial-box .content .content-top h3 { min-block-size: 2lh; }
 }
 .testimonial-box .content-bottom { grid-column: 1 / -1; }
+
+.fiche-projet { color: var(--heading); }
+.fiche-projet figure { margin: 1.5rem 0 2rem; max-width: 60rem; }
+.fiche-projet figure img { display: block; width: 100%; height: auto; }
+.fiche-projet figcaption { margin-top: .5rem; color: #b9c9d4; }
+.fiche-projet h2 { font-size: 1.4rem; }
+
+.fiche-projet .releve-lorawan img { max-width: 18rem; }

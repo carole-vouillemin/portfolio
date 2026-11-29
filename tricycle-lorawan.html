@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" class="theme-ardoise">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Création d’une carte de commande pour un tricycle électrique connecté en LoRaWAN – Carole Vouillemin</title>
+<link rel="stylesheet" href="assets/3fb155da-bootstrap.min.css">
+<link rel="stylesheet" href="assets/fcbc1476-style.css">
+<link rel="stylesheet" href="assets/b739836f-responsive.css">
+<link rel="stylesheet" href="portfolio.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+<div class="sticky-sidebar">
+    <div class="sticky-sidebar-inner">
+        <div class="sidebar-top">
+                        
+            
+                        <div class="sidebar-me">
+                <div class="sidebar-me-inner">
+                                        <div class="img-box">
+                        <img src="assets/cffc5fb5-1721747324580-2-removebg-preview.png" alt="">
+                    </div>
+                                        <div class="content">
+                        <h3>Carole Vouillemin</h3>
+                        <p>Chef de projet</p>
+                        <span class="location"><i class="ph-duotone ph-map-pin"></i> Carros</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <nav class="menu-lists" data-menu-principal aria-label="Navigation principale"><a href="index.html">Accueil</a></nav>
+                
+            </div>
+
+            
+        </div>
+        <div class="sidebar-bottom">
+            
+                        <p class="copyright-text">
+                © 2025            </p>
+                    </div>
+    </div>
+</div>
+<main id="top"><div class="page-content-wrapper">
+  <article class="fiche-projet common-box">
+    <a href="projets.html#tricycle-lorawan">← Tous les projets</a>
+    <h1 class="section-title">Création d’une carte de commande pour un tricycle électrique connecté en LoRaWAN</h1>
+    <p>BUT GEII · Semestre 3 · IoT et systèmes embarqués</p>
+    <p>Comment suivre les mesures d’un tricycle électrique à distance et savoir si la personne qui présente son badge est autorisée à le démarrer ? En équipe, nous avons conçu une carte électronique et programmé la transmission de ses données par radio.</p>
+    <figure>
+      <img src="assets/lorawan-carte-electronique.jpg" width="1362" height="766" alt="Carte du prototype sur le banc de soudage, avec ses connecteurs et ses trois voyants.">
+      <figcaption>La carte d’interconnexion du prototype sur le banc de soudage.</figcaption>
+    </figure>
+    <h2>Du schéma à la carte</h2>
+    <p>Nous avons dessiné le circuit avec DesignSpark. Le capteur TH02 fournit la température et l’humidité par le bus I²C, le module GPS communique par liaison série et le lecteur de badge RFID utilise le bus SPI. La carte réunit ces trois interfaces autour du microcontrôleur.</p>
+    <figure>
+      <a href="assets/lorawan-modules.png" aria-label="Agrandir le schéma de connexion des modules"><img src="assets/lorawan-modules.png" alt="Schéma électrique des connexions du lecteur de badge, des capteurs, du GPS et des voyants."></a>
+      <figcaption>Schéma des connexions et des voyants. <a href="assets/lorawan-modules.png">Voir en taille réelle</a></figcaption>
+    </figure>
+    <h2>Du tricycle au tableau de bord</h2>
+    <figure>
+      <a href="assets/lorawan-synoptique-vertical.png" aria-label="Ouvrir le synoptique en taille réelle"><img src="assets/lorawan-synoptique-vertical.png" width="1150" height="1592" loading="lazy" alt="Les capteurs et le lecteur RFID rejoignent la carte embarquée. Les mesures transitent par la passerelle de l’IUT et The Things Network jusqu’à Node-RED et InfluxDB. La réponse au badge revient vers les voyants."></a>
+      <figcaption>Synoptique du rapport de SAE. Les flèches indiquent le sens des échanges. <a href="assets/lorawan-synoptique-vertical.png">Agrandir le synoptique</a></figcaption>
+    </figure>
+    <h2>Quand on présente une carte étudiante</h2>
+    <p>Le voyant orange s’allume pendant la vérification. L’identifiant du badge suit le même trajet que les mesures. Node-RED interroge InfluxDB, puis la décision revient par The Things Network et la passerelle jusqu’au tricycle. Le microcontrôleur allume alors le voyant vert si le badge est accepté, ou rouge s’il est refusé.</p>
+    <h2>Un relevé sur le tableau de bord</h2>
+    <figure class="releve-lorawan">
+      <img src="assets/lorawan-jauges-th02.png" width="341" height="502" loading="lazy" alt="Deux jauges Node-RED. Celle du haut affiche 44,5 sur 100, celle du bas 21,9 sur 50.">
+      <figcaption>Capture d’essai tirée du rapport. La jauge du haut correspond à l’humidité relative (44,5 %), celle du bas à la température (21,9 °C) mesurée par le TH02.</figcaption>
+    </figure>
+    <h2>Ce que nous avons testé</h2>
+    <p>Lors d’un essai sans position GPS valide, le programme a utilisé les coordonnées de secours de l’IUT de Nice. Nous avons ainsi pu vérifier la transmission jusqu’au tableau de bord. Pour le badge, notre réalisation s’arrête à l’affichage de l’autorisation par les voyants. La commande physique du moteur reste une évolution du prototype.</p>
+  </article>
+</div></main>
+</body>
+</html>

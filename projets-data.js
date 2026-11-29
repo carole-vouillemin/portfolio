@@ -1,12 +1,20 @@
 // Ajouter les nouvelles réalisations en haut de la liste. Le lien est facultatif.
 const projets = [
+  {
+    "id": "tricycle-lorawan",
+    "titre": "Création d’une carte de commande pour un tricycle électrique connecté en LoRaWAN",
+    "categorie": "IoT et systèmes embarqués",
+    "annee": "BUT GEII · semestre 3",
+    "image": "assets/lorawan-carte-electronique.jpg",
+    "lien": "tricycle-lorawan.html"
+  },
     {
     "id": "robot-cachan",
     "titre": "Concours Cachan première année : Robot Suiveur de Ligne",
     "categorie": "Robotique",
     "annee": "juin 2026",
     "image": "assets/cachan-robot-sur-piste.jpeg",
-    "lien": ""
+    "lien": "robot-cachan.html"
   },
   {
     "titre": "BIP International - édition 2026",
