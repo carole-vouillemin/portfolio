@@ -41,29 +41,92 @@ if (listeProjets) {
     filtre.add(new Option(nom, cle));
   }
 
-  function afficherProjets() {
-    const selection = filtre.value
+  const taillePage = 6;
+  function projetsFiltres() {
+    return filtre.value
       ? projets.filter(projet => cleCategorie(projet.categorie) === filtre.value)
       : projets;
-    listeProjets.replaceChildren();
-    if (listeProjets.closest('.project-slider')) {
-      for (let i = 0; i < selection.length; i += 2) {
-        const diapositive = document.createElement('div');
-        diapositive.className = 'swiper-slide';
-        const colonne = document.createElement('div');
-        colonne.className = 'project-slide-col-2';
-        colonne.append(...selection.slice(i, i + 2).map(creerCarteProjet));
-        diapositive.append(colonne);
-        listeProjets.append(diapositive);
-      }
-      listeProjets.closest('section').querySelector('.project-slider-action-btn').hidden = selection.length <= 2;
-      listeProjets.scrollLeft = 0;
-    } else {
-      listeProjets.append(...selection.map(creerCarteProjet));
-    }
   }
-  filtre.addEventListener('change', afficherProjets);
-  afficherProjets();
+
+  if (listeProjets.dataset.projets === 'continu') {
+    let selection = [];
+    let affiches = 0;
+    const observateur = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entrees => {
+          if (entrees.some(e => e.isIntersecting && e.target === listeProjets.lastElementChild)) {
+            ajouterProjets();
+          }
+        }, { rootMargin: '0px 0px 160px 0px' })
+      : null;
+
+    function ajouterProjets() {
+      observateur?.disconnect();
+      const fin = observateur ? affiches + taillePage : selection.length;
+      const lot = selection.slice(affiches, fin);
+      listeProjets.append(...lot.map(creerCarteProjet));
+      affiches += lot.length;
+      if (affiches < selection.length) observateur.observe(listeProjets.lastElementChild);
+    }
+
+    function actualiserCatalogue() {
+      selection = projetsFiltres();
+      affiches = 0;
+      listeProjets.replaceChildren();
+      ajouterProjets();
+    }
+
+    filtre.addEventListener('change', actualiserCatalogue);
+    actualiserCatalogue();
+  } else {
+    const pagination = document.querySelector('.project-slider-action-btn');
+    const precedent = pagination.querySelector('.project-button-prev');
+    const suivant = pagination.querySelector('.project-button-next');
+    let page = 0;
+
+    const fenetre = listeProjets.parentElement;
+    const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function afficherProjets(direction = 0) {
+      const hauteurInitiale = fenetre.getBoundingClientRect().height;
+      for (const animation of [...fenetre.getAnimations(), ...listeProjets.getAnimations()]) {
+        animation.cancel();
+      }
+      const selection = projetsFiltres();
+      const debut = page * taillePage;
+      const nombrePages = Math.ceil(selection.length / taillePage);
+      listeProjets.replaceChildren(...selection.slice(debut, debut + taillePage).map(creerCarteProjet));
+      pagination.hidden = nombrePages <= 1;
+      precedent.disabled = page === 0;
+      suivant.disabled = page + 1 >= nombrePages;
+      pagination.querySelector('.page-projets').textContent = `Page ${page + 1} sur ${nombrePages}`;
+
+      if (direction && !mouvementReduit.matches) {
+        const hauteurFinale = listeProjets.getBoundingClientRect().height;
+        const transition = { duration: 2400, easing: 'cubic-bezier(.22,.75,.25,1)' };
+        fenetre.animate([
+          { height: hauteurInitiale + 'px' },
+          { height: hauteurFinale + 'px' }
+        ], transition);
+        listeProjets.animate([
+          { opacity: 0, transform: `translateX(${direction * 24}px)` },
+          { opacity: 1, transform: 'translateX(0)' }
+        ], transition);
+      }
+    }
+    precedent.addEventListener('click', () => {
+      page--;
+      afficherProjets(-1);
+    });
+    suivant.addEventListener('click', () => {
+      page++;
+      afficherProjets(1);
+    });
+    filtre.addEventListener('change', () => {
+      page = 0;
+      afficherProjets();
+    });
+    afficherProjets();
+  }
 }
 
 for (const section of document.querySelectorAll('section')) {

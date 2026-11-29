@@ -167,16 +167,15 @@
                         <select class="filtre-projets" aria-label="Filtrer les projets par catégorie">
                   <option value="">Toutes les catégories</option>
                 </select>
-                <div class="project-slider-action-btn">
-                <button class="project-button-prev" type="button" aria-label="Précédent">‹</button>
-                <button class="project-button-next" type="button" aria-label="Suivant">›</button>
-            </div>
+                <div class="project-slider-action-btn" hidden>
+                  <button class="project-button-prev" type="button" aria-label="Page précédente">‹</button>
+                  <span class="page-projets" aria-live="polite"></span>
+                  <button class="project-button-next" type="button" aria-label="Page suivante">›</button>
+                </div>
                     </div>
         
-        <div class="project-slider-wrapper">
-            <div class="swiper project-slider">
-                <div class="swiper-wrapper" data-projets></div>
-            </div>
+        <div class="fenetre-projets">
+            <div class="project-lists" data-projets></div>
         </div>
     </div>
 </section><section class="edc-and-exp-area">
