@@ -18,41 +18,37 @@
 
     --bodyColor: #8E8E8E;
 
-    --gradient1: radial-gradient(51% 51% at 49% 48%,rgba(253,253,253,.05) 0%,rgba(253,253,253,0) 100%);
+    --fond-section: #090f14;
+    --fond-carte: #0d1820;
+    --fond-accent: #11232e;
 
-    --gradient2: linear-gradient(.0000026635723315848736deg,rgba(0,170,255,.05) 0%,rgba(182,102,195,.05000000074505806) 100%);
-
-    --gradient3: linear-gradient(270deg, rgba(0, 170, 255, 0.05) 0%, rgba(0, 170, 255, 0.04) 100%);
-
-    --gradient4: linear-gradient(rgba(0, 163, 255, 0.05) 0%, rgba(0, 163, 255, 0.06) 100%) 100%);
-
-    --gradient5: linear-gradient(-90deg, rgba(0, 170, 255, 0.04) 0%, rgba(0, 170, 255, 0.02) 100%);
-
-    --gradient6: linear-gradient(70deg, rgba(0, 170, 255, 0.04) 0%, rgba(0, 170, 255, 0.02) 100%);
-
-    --gradient7: linear-gradient(180deg,rgba(0,163,255,.05) 0%,rgba(0,163,255,.019999999552965164) 100%);
-
-    --gradient8: linear-gradient(78deg, rgb(0 170 255 / 4%), rgb(0 170 255 / 2%));
-
-    --gradient9: linear-gradient(-89.99999881140911deg,rgba(0,170,255,.04) 0%,rgba(0,170,255,.019999999552965164) 100%);
-
-    --gradient10: linear-gradient(180deg, rgba(0, 163, 255, 0.04) 0%, rgba(0, 163, 255, 0.02) 100%);
-
-    --gradient11: linear-gradient(180deg, rgba(0, 163, 255, 0.05) 0%, rgba(0, 163, 255, 0.02) 100%);
-
-    --gradient12: linear-gradient(270deg, rgba(0, 170, 255, 0.04) 0%, rgba(0, 170, 255, 0.02) 100%);
-
-    --gradient13: linear-gradient(270deg, rgba(0, 170, 255, 0.02) 0%, rgba(0, 170, 255, 0.00) 100%);
-
-    --gradient14: linear-gradient(-90deg, rgba(0, 170, 255, 0.02) 0%, rgba(0, 170, 255, 0) 100%);
-
-    --gradient15: linear-gradient(0deg, rgba(0, 163, 255, 0.04) 0%, rgb(182 103 195 / 5%) 100%);
-
-    --gradient16: linear-gradient(to right, rgba(0, 170, 255, 0.01), rgba(0, 170, 255, 0.05));
-
-    --gradient18: linear-gradient(to right, rgba(0, 170, 255, 0.01), rgba(0, 170, 255, 0.05)) transparent;
+    --gradient1: var(--fond-section);
+    --gradient2: var(--fond-accent);
+    --gradient3: var(--fond-accent);
+    --gradient4: var(--fond-section);
+    --gradient5: var(--fond-carte);
+    --gradient6: var(--fond-accent);
+    --gradient7: var(--fond-section);
+    --gradient8: var(--fond-carte);
+    --gradient9: var(--fond-carte);
+    --gradient10: var(--fond-carte);
+    --gradient11: var(--fond-section);
+    --gradient12: var(--fond-carte);
+    --gradient13: var(--fond-accent);
+    --gradient14: var(--fond-accent);
+    --gradient15: var(--fond-accent);
+    --gradient16: var(--fond-carte);
+    --gradient17: var(--fond-accent);
+    --gradient18: var(--fond-accent);
 }
 
+.sticky-sidebar .sticky-sidebar-inner .sidebar-bottom .copyright-text,
+.sticky-sidebar .sticky-sidebar-inner .sidebar-top .sidebar-logo .right #current-time {
+    background: var(--fond-accent);
+}
+.home-page .couverture-texte {
+    background: var(--fond-accent);
+}
 </style>
 <link rel="stylesheet" href="portfolio.css">
 </head>
@@ -186,6 +182,16 @@
                                 <h4 class="subtitle common-box">Formations</h4>
                 
                 <div class="edc-and-exp-lists">
+                    <div class="edc-and-exp-box" id="but-geii">
+                        <div class="img-box">
+                            <img decoding="async" src="assets/logo-iut-nice-cote-azur.png" alt="" style="object-fit: contain">
+                        </div>
+                        <div class="content">
+                            <span class="date">Depuis septembre 2025 · Fin prévue en août 2028</span>
+                            <h3><span>BUT Génie électrique et informatique industrielle (GEII)</span></h3>
+                            <p>IUT Nice Côte d’Azur</p>
+                        </div>
+                    </div>
                                         <div class="edc-and-exp-box">
                         <div class="img-box">
                             <img decoding="async" src="assets/1b6cb3f6-images-2-e1741545013940.png" alt="">
@@ -221,9 +227,54 @@
             </div>
             
                         <div class="edc-and-exp-inner-box exp-wrap">
-                                <h4 class="subtitle common-box">Expérience</h4>
+                <div class="experience-header">
+                    <h4 class="subtitle common-box">Expérience</h4>
+                    <div class="experience-pages" hidden>
+                        <button type="button" aria-label="Page précédente des expériences">‹</button>
+                        <span aria-live="polite"></span>
+                        <button type="button" aria-label="Page suivante des expériences">›</button>
+                    </div>
+                    <a class="experience-link" href="a-propos.html#experiences">Voir les missions</a>
+                </div>
                 
                 <div class="edc-and-exp-lists">
+                    <div class="edc-and-exp-box" id="carrier-hvac">
+                        <div class="img-box">
+                            <img decoding="async" src="assets/carrier.jpeg" alt="">
+                        </div>
+                        <div class="content">
+                            <span class="date">Depuis septembre 2026</span>
+                            <h3><span>Technicienne support IoT</span></h3>
+                            <p>Carrier HVAC Europe · Alternance · Vence, sur site</p>
+                        </div>
+                    </div>
+                    <div class="edc-and-exp-box" id="sosecurity">
+                        <div class="img-box">
+                            <svg width="60" height="60" viewBox="0 0 1193 327" aria-hidden="true">
+                                <defs>
+                                    <filter id="sosecurity-sans-fond" color-interpolation-filters="sRGB">
+                                        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -2 0 1.95"/>
+                                    </filter>
+                                </defs>
+                                <image href="assets/logo-sosecurity.png" width="1193" height="327" filter="url(#sosecurity-sans-fond)"/>
+                            </svg>
+                        </div>
+                        <div class="content">
+                            <span class="date">Depuis septembre 2025</span>
+                            <h3><span>Chef de projet Web</span></h3>
+                            <p>SoSecurity · Freelance · Nice, à distance</p>
+                        </div>
+                    </div>
+                    <div class="edc-and-exp-box" id="apn-automation">
+                        <div class="img-box">
+                            <img decoding="async" src="assets/logo-apn-automation.png" alt="" style="object-fit: contain">
+                        </div>
+                        <div class="content">
+                            <span class="date">Juin – août 2025 · 3 mois</span>
+                            <h3><span>Apprentie automaticienne</span></h3>
+                            <p>APN Automation · Stage sur site à Carros</p>
+                        </div>
+                    </div>
                                         <div class="edc-and-exp-box">
                         <div class="img-box">
                             <img decoding="async" src="assets/06b15dcc-images-removebg-preview-e1741554927684.png" alt="">
@@ -280,88 +331,51 @@
             
         </div>
     </div>
-</section><section class="service-area">
+</section><section class="service-area" aria-labelledby="titre-competences">
     <div class="custom-container">
-
-                <div class="service-header section-header">
-
-                        <h4 class="common-box subtitle">
-                Compétences            </h4>
-            
-                        <div class="animation-texts-wrap">
-                <div class="animation-text-inner">
-                    <ul>
-                                                <li>⌘ "L'excellence est une habitude, pas un acte isolé." – Aristote ⌘</li>
-                                                <li>"La seule vraie sécurité dans la vie vient d'une réserve de connaissances, d'expériences et de compétences." – Henry Ford ⌘</li>
-                                                <li>"La connaissance s’acquiert par l’expérience, tout le reste n’est que de l’information." – Albert Einstein ⌘</li>
-                                            </ul>
-                </div>
-            </div>
-            
-        </div>
-        
+        <div class="service-header section-header"><h2 class="common-box subtitle" id="titre-competences">Compétences</h2></div>
         <div class="service-lists">
-                        <div class="service-box">
-                <span class="overlay-link"></span>
-                <h3><span>Gestion de site web</span></h3>
-                <p>MAJ page produit <br>
-Création <br>
-Mise en ligne </p>
-                <span></span>
-                                <div class="icon">
-                    <i class="ph ph-browser"></i>
-                </div>
-                            </div>
-                        <div class="service-box">
-                <span class="overlay-link"></span>
-                <h3><span>Emailing</span></h3>
-                <p>Segmentation <br> Création d'email <br> Création de campagnes
- </p>
-                <span></span>
-                                <div class="icon">
-                    <i class="ph ph-envelope"></i>
-                </div>
-                            </div>
-                        <div class="service-box">
-                <span class="overlay-link"></span>
-                <h3><span>SEO</span></h3>
-                <p>Optimisation du SEO <br> Recherche de mots clés <br> Rédaction de contenu </p>
-                <span></span>
-                                <div class="icon">
-                    <i class="ph ph-shopping-cart"></i>
-                </div>
-                            </div>
-                        <div class="service-box">
-                <span class="overlay-link"></span>
-                <h3><span>Marketing Digital</span></h3>
-                <p>Community Management <br> Publication en ligne </p>
-                <span></span>
-                                <div class="icon">
-                    <i class="ph ph-shopping-cart"></i>
-                </div>
-                            </div>
-                    </div>
-
+            <article class="service-box">
+                <h3>Automatisme &amp; supervision</h3>
+                <p>Acquérir les mesures d’une sonde PT100 et les suivre sur un tableau de bord industriel avec Node-RED et un écran Red Lion PM50.</p>
+                <ul class="liens-competence">
+                    <li><a href="a-propos.html#apn-automation">Supervision chez APN</a></li>
+                    <li><a href="projets.html#robot-cachan">Robot suiveur de ligne</a></li>
+                </ul>
+            </article>
+            <article class="service-box">
+                <h3>Programmation &amp; automatisation</h3>
+                <p>Développer des logiciels en Python pour automatiser les tâches du service après-vente. Tester les solutions avant leur intégration sur un système réel.</p>
+                <ul class="liens-competence">
+                    <li><a href="a-propos.html#carrier-hvac">Logiciels SAV chez Carrier</a></li>
+                    <li><a href="a-propos.html#apn-automation">Tests en automatisme chez APN</a></li>
+                </ul>
+            </article>
+            <article class="service-box">
+                <h3>Développement web</h3>
+                <p>Concevoir des thèmes WordPress sur mesure, intégrer les pages en HTML et CSS et mettre les sites en ligne.</p>
+                <ul class="liens-competence">
+                    <li><a href="bip-international-2026.html">BIP International</a></li>
+                    <li><a href="projets.html#afghan-rubab">Afghan Rubab</a></li>
+                    <li><a href="projets.html#odyssee-tango">L’Odyssée d’un Tango</a></li>
+                </ul>
+            </article>
+            <article class="service-box">
+                <h3>Marketing digital &amp; communication</h3>
+                <p>Préparer des campagnes d’emailing pour un lancement de produit et améliorer la visibilité d’un site grâce au référencement naturel.</p>
+                <ul class="liens-competence">
+                    <li><a href="projets.html#lumion-2023">Lancement de Lumion</a></li>
+                    <li><a href="projets.html#neosol">Refonte et SEO de Neosol</a></li>
+                </ul>
+            </article>
+        </div>
     </div>
 </section><section class="stack-area">
     <div class="custom-container">
         <div class="stack-header section-header">
-
-                                    <h4 class="common-box subtitle">
-                Certifications            </h4>
-            
-                        <div class="animation-texts-wrap">
-                <div class="animation-text-inner">
-                    <ul>
-                                                <li>⌘ “Pour s'améliorer, il faut changer. Donc, pour être parfait, il faut avoir changé souvent.” - Winston Churchill ⌘</li>
-                                                <li>"L’homme qui déplace une montagne commence par déplacer de petites pierres." – Confucius ⌘</li>
-                                                <li>"La meilleure façon de prédire l’avenir, c’est de le créer." – Peter Drucker ⌘</li>
-                                            </ul>
-                </div>
-            </div>
-            
+            <h4 class="common-box subtitle">Certifications</h4>
         </div>
-        
+
         <div class="stack-lists">
 
                         <div class="edc-and-exp-box stack-box">
@@ -421,7 +435,13 @@ Certificat Emailing</p>
                         <h4 class="common-box subtitle">
                 Recommandations            </h4>
             
-                        <div class="testimonial-slider-action-btn">
+                        <select class="filtre-avis" aria-label="Filtrer les recommandations par relation">
+                    <option value="">Toutes les relations</option>
+                    <option value="accompagnes">Personnes que j’ai accompagnées</option>
+                    <option value="encadrement">Mes encadrants et mentors</option>
+                    <option value="pairs">Pairs et collègues</option>
+                </select>
+                <div class="testimonial-slider-action-btn">
                 <button class="testimonial-button-prev" type="button" aria-label="Précédent">‹</button>
                 <button class="testimonial-button-next" type="button" aria-label="Suivant">›</button>
             </div>
@@ -431,120 +451,260 @@ Certificat Emailing</p>
         <div class="testimonial-slider-wrapper">
             <div class="swiper testimonial-slider">
                 <div class="swiper-wrapper">
-
-                                                            <div class="swiper-slide">
-                        <div class="testimonial-box">
-
-                                                        <div class="img-box">
-                                <img decoding="async" src="assets/7b5a1c2b-1568900915732-removebg-preview.png" alt="">
-                            </div>
-                            
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-nicola-bazin">
                             <div class="content">
-                                                                <div class="content-top">
-                                    <h3>Albane Chauffour</h3>
-                                    <span>Spécialiste Douane</span>
-                                    <div class="icon">
-                                        
-                                    </div>
+                                <div class="content-top">
+                                    <h3 id="avis-nicola-bazin">Nicola Bazin</h3>
+                                    <span>Alternant en BUT GEII 2e année Titulaire d’un BTS CIRA</span>
+                                    <time>4 septembre 2026</time>
                                 </div>
-                                
-                                                                <div class="content-bottom">
-
-                                                                        <img decoding="async" src="assets/af27a03d-testimonial-shape.svg" alt="testimonial-shape" class="line-shape">
-                                    
-                                    <p>J'ai eu le plaisir de travailler avec Carole. Son enthousiasme et son implication ont été appréciables au sein de l'entreprise. Sa capacité à collaborer et à s'adapter aux différents projets a contribué à l'atteinte de nos objectifs.
-
-Je te souhaite le meilleur pour ton avenir professionnel.</p>
+                                <div class="content-bottom">
+                                    <p>Carole est une travailleuse acharnée qui s’est démenée tout au long du Festival de Robotique de Cachan, auquel nous avons tous les deux participé.</p>
+                                    <p>Malgré un départ des plus désavantagés matériellement et un code bancal, elle a su rattraper le tir dans le laps de temps des 36 h du concours, et obtenir des résultats sincèrement incroyables que peu auraient réussi à atteindre avec le même point de départ.</p>
+                                    <p>Avec une telle motivation, accompagnée d'un réel sans froid et d'un esprit organisé autour de ses nombreuses connaissances, rien ne l’arrête !</p>
+                                    <p>Encore félicitations, et hâte de l’affronter dès les prochaines années !</p>
                                 </div>
-                                                            </div>
-
-                        </div>
+                            </div>
+                        </article>
                     </div>
-                                                                                <div class="swiper-slide">
-                        <div class="testimonial-box">
-
-                                                        <div class="img-box">
-                                
-                            </div>
-                            
+                    <div class="swiper-slide" data-relation="encadrement">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-alexander-d-hoore">
                             <div class="content">
-                                                                <div class="content-top">
-                                    <h3>Axelle Rebaud</h3>
-                                    <span>Chief Operating officer EASYTAX</span>
-                                    <div class="icon">
-                                        
-                                    </div>
+                                <div class="content-top">
+                                    <h3 id="avis-alexander-d-hoore">Alexander D'hoore</h3>
+                                    <span>Researcher and Teacher at VIVES University of Applied Sciences, specializing in embedded software and industrial AI.</span>
+                                    <time>23 juin 2026</time>
                                 </div>
-                                
-                                                                <div class="content-bottom">
-
-                                                                        <img decoding="async" src="assets/af27a03d-testimonial-shape.svg" alt="testimonial-shape" class="line-shape">
-                                    
+                                <div class="content-bottom" lang="en">
+                                    <p>Carole was a really great participant in our international exchange program this year.</p>
+                                    <p>Together with her team, she developed a “research knowledge engine” website that is currently being used internally at VIVES to improve collaboration between researchers from different groups. The website allows researchers to upload their own research proposals and discover the work of others. The system includes accounts, search functionality, version tracking, and more.</p>
+                                    <p>It was really impressive to see what Carole and her team managed to do in such a short period of time. It was a pleasure to have her in the program, and I am sure she will do great work in future projects as well.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-albane-chauffour">
+                            <div class="img-box"><img decoding="async" src="assets/7b5a1c2b-1568900915732-removebg-preview.png" alt=""></div>
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-albane-chauffour">Albane Chauffour</h3>
+                                    <span>Analyst Trade Compliance</span>
+                                    <time>19 novembre 2024</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>J'ai eu le plaisir de travailler avec Carole. Son enthousiasme et son implication ont été appréciables au sein de l'entreprise. Sa capacité à collaborer et à s'adapter aux différents projets a contribué à l'atteinte de nos objectifs.</p>
+                                    <p>Je te souhaite le meilleur pour ton avenir professionnel.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-axelle-rebaud">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-axelle-rebaud">Axelle Rebaud</h3>
+                                    <span>Chief Operating Officer at EASYTAX</span>
+                                    <time>19 novembre 2024</time>
+                                </div>
+                                <div class="content-bottom">
                                     <p>C’est avec plaisir que je recommande Carole pour son travail en tant que Chargée de Communication. Toujours disponible et à l’écoute, elle a su répondre aux besoins de l’équipe avec professionnalisme. Sa bonne humeur constante et son engagement ont été des atouts pour la réalisation de ses missions. Je lui souhaite tout le meilleur dans la réalisation de ses nouveaux projets.</p>
                                 </div>
-                                                            </div>
-
-                        </div>
-                    </div>
-                                                                                <div class="swiper-slide">
-                        <div class="testimonial-box">
-
-                                                        <div class="img-box">
-                                
                             </div>
-                            
-                            <div class="content">
-                                                                <div class="content-top">
-                                    <h3>Cindy Foury</h3>
-                                    <span>Project Manager - Digital Marketing</span>
-                                    <div class="icon">
-                                        
-                                    </div>
-                                </div>
-                                
-                                                                <div class="content-bottom">
-
-                                                                        <img decoding="async" src="assets/af27a03d-testimonial-shape.svg" alt="testimonial-shape" class="line-shape">
-                                    
-                                    <p>J’ai eu le plaisir de travailler avec Carole au sein de la même équipe, où elle a su démontrer un réel engagement et une envie sincère de faire avancer l'entreprise. Carole est très consciencieuse et cherche constamment à s’améliorer, et sa bienveillance inégalée se transmet dans ses sourires de tous les jours et son envie de partager ses savoir-faire avec les équipes. 
-
-Elle est dotée d’une grande capacité à analyser les chiffres et les données, apportant des insights précieux à nos projets, et elle a toujours des idées novatrices pour nous faire avancer. On peut compter sur elle pour s’investir pleinement dans ses missions. 
-
-Toujours à l'écoute, il est très agréable de pouvoir travailler avec elle. Je suis certaine que sa curiosité naturelle et sa bonne humeur continueront de la porter vers de nouveaux succès dans ses futurs projets.</p>
-                                </div>
-                                                            </div>
-
-                        </div>
+                        </article>
                     </div>
-                                                                                <div class="swiper-slide">
-                        <div class="testimonial-box">
-
-                                                        <div class="img-box">
-                                
-                            </div>
-                            
+                    <div class="swiper-slide" data-relation="accompagnes">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-david-phelippon">
                             <div class="content">
-                                                                <div class="content-top">
-                                    <h3>Manuel Chevalier</h3>
-                                    <span>Dirigeant Impact Consultant Monaco</span>
-                                    <div class="icon">
-                                        
-                                    </div>
+                                <div class="content-top">
+                                    <h3 id="avis-david-phelippon">David PHELIPPON</h3>
+                                    <span>Chargé de production E-learning l MATHEZ FREIGHT</span>
+                                    <time>23 octobre 2024</time>
                                 </div>
-                                
-                                                                <div class="content-bottom">
-
-                                                                        <img decoding="async" src="assets/af27a03d-testimonial-shape.svg" alt="testimonial-shape" class="line-shape">
-                                    
+                                <div class="content-bottom">
+                                    <p>Lors de ma première expérience en alternance, j’ai eu la chance d’avoir Carole en tant que tutrice. Elle a tout de suite su créer un environnement propice pour mes premiers pas en entreprise et m’a guidé avec beaucoup de patience et de bienveillance. Carole a pris le temps de m'expliquer chacune de mes missions avec clarté en continuant toujours à répondre à mes questions jusqu'à présent. Une des méthodes qui m’a particulièrement marqué dans son accompagnement est l’utilisation de check-lists pour chaque mission. Elles m'ont permis de suivre chaque étape de mes tâches, afin de rester organisé, mais aussi de ne rien oublier, me donnant l'occasion de devenir plus rapidement autonome. Je recommande vivement Carole pour son professionnalisme, sa pédagogie et son sens de l'accompagnement, qui m'ont permis une intégration réussie lors de ma première expérience en entreprise.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-julia-tiers">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-julia-tiers">Julia TIERS</h3>
+                                    <span>Responsable Développement &amp; Partenariats chez MATHEZ FORMATION</span>
+                                    <time>22 octobre 2024</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>J'ai eu le plaisir de travailler avec Carole au sein de notre organisme de formation, et je ne peux que recommander son professionnalisme et son expertise. En tant que Chargée de communication, elle fait preuve d'un engagement sans faille dans chacun de ses projets, avec une attention minutieuse aux détails et une capacité remarquable à répondre à nos besoins :)</p>
+                                    <p>Carole est non seulement une professionnelle compétente et fiable, mais elle apporte également une énergie positive au sein de l'équipe.</p>
+                                    <p>Je recommande vivement Carole à toute personne ou entreprise recherchant une collaboratrice dynamique, souriante et toujours soucieuse de remplir ses missions à 200% !!</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-cindy-foury">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-cindy-foury">Cindy Foury</h3>
+                                    <span>Digital Project Manager | Chef de Projet Marketing &amp; Communication</span>
+                                    <time>17 octobre 2024</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>J’ai eu le plaisir de travailler avec Carole au sein de la même équipe, où elle a su démontrer un réel engagement et une envie sincère de faire avancer l'entreprise. Carole est très consciencieuse et cherche constamment à s’améliorer, et sa bienveillance inégalée se transmet dans ses sourires de tous les jours et son envie de partager ses savoir-faire avec les équipes.</p>
+                                    <p>Elle est dotée d’une grande capacité à analyser les chiffres et les données, apportant des insights précieux à nos projets, et elle a toujours des idées novatrices pour nous faire avancer. On peut compter sur elle pour s’investir pleinement dans ses missions.</p>
+                                    <p>Toujours à l'écoute, il est très agréable de pouvoir travailler avec elle. Je suis certaine que sa curiosité naturelle et sa bonne humeur continueront de la porter vers de nouveaux succès dans ses futurs projets.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="accompagnes">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-talia-carlot">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-talia-carlot">Talia Carlot</h3>
+                                    <span>A la recherche d'un post en marketing digital et communication | Compétences en matière de gestion des médias sociaux et de référencement du site web</span>
+                                    <time>16 octobre 2024</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>Sous la responsabilité de Carole lors de mon stage, elle a été très pédagogue, m'a toujours aidé à bien comprendre les missions et a su répartir la charge de travail en fonction des compétences de chacun.</p>
+                                    <p>Elle fait preuve d'une grande organisation et sait gérer la pression : même face à des délais serrés ou des situations tendues, elle reste calme et concentrée sur les solutions.
+Carole est toujours patiente, à l'écoute, et fait preuve d'une grande rigueur dans son travail.
+Aussi, elle arrive à trouver des idées originales pour améliorer la communication et le marketing de l'entreprise.</p>
+                                    <p>Travailler avec Carole a été une véritable opportunité et une source d'apprentissage, et je recommande ses compétences managériales et organisationnelles.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="accompagnes">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-solene-fridiere">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-solene-fridiere">Solène Fridière</h3>
+                                    <span>Chargée Marketing et Communication</span>
+                                    <time>25 avril 2024</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>Je suis ravie de recommander Carole VOUILLEMIN avec qui j'ai eu le plaisir et l'honneur de travailler lors de mon alternance chez MATHEZ FREIGHT &amp; COMPLIANCE.</p>
+                                    <p>Son poste de chargée de communication était en étroite corrélation avec les missions que je devais effectuer au sein de l'entreprise. Elle m'a accordé une grande patience et pédagogie pour m'expliquer les rouages de ses missions afin de m'apprendre le métier. Grâce à son professionnalisme, j'ai pu très vite progresser et avoir de l'autonomie.</p>
+                                    <p>Plus qu'une collègue de travail, elle a été un mentor me permettant d'évoluer au sein de l'entreprise et dans la découverte des métiers de la communication et du marketing digital.</p>
+                                    <p>Travailler avec Carole fut une réelle source d'apprentissage : elle est patiente, rigoureuse, pédagogue, à l'écoute et d'un professionnalisme remarquable.</p>
+                                    <p>Je remercie Carole pour tous ses conseils et apprentissages et je suis persuadée qu'elle apportera autant d'engagement et de professionnalisme à l'équipe MATHEZ et les futures arrivées. C'est un plaisir de recommander Carole pour toute opportunité future dans le domaine de la communication.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-jessica-richieri">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-jessica-richieri">Jessica RICHIERI</h3>
+                                    <span>Juriste I Fiscaliste</span>
+                                    <time>15 avril 2024</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>Carole Vouillemin est un atout précieux pour toute équipe. Son approche amicale, son écoute attentive et sa facilité à échanger en font une collègue très appréciée. Je recommande vivement Carole pour son professionnalisme et sa capacité à créer des relations positives.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-dylan-carasco">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-dylan-carasco">Dylan Carasco</h3>
+                                    <span>Directeur des opérations chez VAT SOLUTIONS FRANCE</span>
+                                    <time>12 février 2024</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>J'ai eu l’honneur de travailler avec Carole notre Chargée de Communication, pour les trois entités du pôle compliance du groupe MATHEZ. Carole excelle dans le domaine du WebMarketing, de la création de contenu digital, ainsi que dans la gestion de sites web et de réseaux sociaux, démontrant ainsi une expertise incontestable.</p>
+                                    <p>En tant que responsable juridique, j'ai eu l'opportunité de collaborer avec Carole sur plusieurs projets. Son professionnalisme et son dévouement envers chaque mission étaient exemplaires. Son attitude toujours positive, même dans les situations les plus exigeantes, a rendu notre collaboration non seulement efficace, mais aussi plaisante.</p>
+                                    <p>Carole se distingue par sa capacité à s'adapter rapidement aux besoins de l'entreprise et à proposer des solutions novatrices, ce qui en fait un véritable atout pour toute équipe. Sa gentille et sa bienveillance, son écoute attentive et sa capacité à travailler en harmonie avec ses collègues enrichissent considérablement toute collaboration et tout travail en équipe.</p>
+                                    <p>Je recommande vivement Carole pour tout poste dans les domaines de la communication et du webmarketing, convaincu de sa capacité à exceller et à apporter une contribution significative à toute organisation.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-thibault-seyrat">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-thibault-seyrat">Thibault Seyrat</h3>
+                                    <span>PhD Student in Management Science - Consumer Behavior - Digital</span>
+                                    <time>5 septembre 2023</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>Je connais Carole pour sa gestion de projet méticuleuse. Elle est rigoureuse, attentive et travailleuse. Au cours de nos années d'études passées ensemble nous allions toujours au bout de tous nos projets scolaires ou professionnels.
+Elle sait ce qu'elle veut et a la volonté nécessaire pour y parvenir. Ajoutons à cela une curiosité insatiable et vous obtenez une expertise dans de nombreux domaines qui dépasse même les attendus professionnels de ses domaines d'activités. Le web, le marketing, les langues, la littérature, l'écriture, le SEO/SEA..., n'ont aucuns secrets pour elle.
+Je recommande fortement de travailler avec elle pour ces raisons mais aussi pour son humanité, sa bienveillance et sa bonhomie particulière.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="pairs">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-melanie-pflimlin">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-melanie-pflimlin">Mélanie PFLIMLIN</h3>
+                                    <span>MoveON Coordinator / Université Côte d'Azur</span>
+                                    <time>27 août 2023</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>Je suis ravie de recommander Carole Vouillemin pour ses compétences exceptionnelles en tant que cheffe de projet. J'ai eu le privilège de travailler étroitement avec Carole lors de notre participation à un concours entrepreneurial, où nous avons été finalistes. Son leadership, son dévouement et son expertise ont été des éléments clés de notre succès dans ce concours.</p>
+                                    <p>Carole possède une capacité remarquable à rassembler une équipe, à définir des objectifs clairs et à élaborer une stratégie gagnante. Elle sait comment motiver son équipe pour atteindre les résultats souhaités. Son sens aigu de la planification et de l'organisation a été essentiel pour maintenir notre projet sur la bonne voie et respecter les délais serrés du concours.</p>
+                                    <p>En plus de ses compétences techniques exceptionnelles, elle est également une communicatrice hors pair. Elle sait comment présenter nos idées de manière convaincante, que ce soit à nos pairs, aux juges du concours ou à d'autres parties prenantes. Son assurance et son charisme ont joué un rôle crucial dans notre capacité à convaincre et à persuader.</p>
+                                    <p>Enfin, Carole Vouillemin est une personne d'une intégrité irréprochable, ce qui la rend digne de confiance dans toutes les situations. Son travail acharné et son engagement en font un modèle pour son équipe et pour tous ceux qui ont eu la chance de travailler à ses côtés.</p>
+                                    <p>Je recommande vivement Carole pour toute opportunité professionnelle. Elle est un atout précieux pour toute organisation et je suis convaincu qu'elle continuera à exceller dans tout ce qu'elle entreprendra.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="encadrement">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-manuel-chevallier">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-manuel-chevallier">Manuel Chevallier</h3>
+                                    <span>Dirigeant Impact Consultants Monaco</span>
+                                    <time>22 septembre 2021</time>
+                                </div>
+                                <div class="content-bottom" lang="en">
                                     <p>During the missions entrusted to her, Carole has shown herself to be very involved: she is a serious, diligent, organized person with whom it is a pleasure to work, and on whom we can count.
 She demonstrates perseverance in accomplishing tasks, a very good ability to adapt, respect for instructions to ensure the quality of the work delivered. 
 I wish her all the best for her career !</p>
                                 </div>
-                                                            </div>
-
-                        </div>
+                            </div>
+                        </article>
                     </div>
-                                                            
+                    <div class="swiper-slide" data-relation="encadrement">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-catherine-aussilhou">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-catherine-aussilhou">Catherine AUSSILHOU</h3>
+                                    <span>Maîtresse de conférences, Université Côte d’Azur, IAE, GRM, Directrice Mention marketing-vente et Master 1&amp;2 Marketing Digital, Présidente Jury d’agrégation externe du secondaire option marketing, Chargée de mission afm.</span>
+                                    <time>11 juin 2021</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>J'ai été directrice et enseignante de la formation suivie par Carole durant deux ans, en M1 et M2 Marketing digital. Impliquée, très rigoureuse, toujours souriante, respectueuse, Carole a de grandes compétences en marketing digital et sera une collaboratrice extrêmement appréciable que je recommande vivement pour vos équipes!</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="swiper-slide" data-relation="encadrement">
+                        <article class="testimonial-box" tabindex="0" aria-labelledby="avis-mohamed-zaraa">
+                            <div class="content">
+                                <div class="content-top">
+                                    <h3 id="avis-mohamed-zaraa">Mohamed Zaraa</h3>
+                                    <span>Formateur &amp; Consultant Web Marketing | Architecte de la Croissance Numérique | J’accompagne et je forme pour développer les entreprises grâce à l’IA, l’automatisation et vos données de performance. Consultant Google Ads</span>
+                                    <time>30 janvier 2021</time>
+                                </div>
+                                <div class="content-bottom">
+                                    <p>Carole a été une de mes élèves dans le cadre de cours de SEA de son M2 mkt. Pendant les cours, elle a toujours montré de la motivation ainsi qu’une grande implication dans son travail qui lui ont permis de comprendre rapidement la matière.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </div>

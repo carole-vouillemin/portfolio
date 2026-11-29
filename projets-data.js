@@ -1,13 +1,22 @@
 // Ajouter les nouvelles réalisations en haut de la liste. Le lien est facultatif.
 const projets = [
     {
+    "id": "robot-cachan",
     "titre": "Concours Cachan première année : Robot Suiveur de Ligne",
     "categorie": "Robotique",
     "annee": "juin 2026",
-    "image": "assets/concours_cachan.png",
+    "image": "assets/cachan-robot-sur-piste.jpeg",
     "lien": ""
   },
   {
+    "titre": "BIP International - édition 2026",
+    "categorie": "Développement Web",
+    "annee": "avril 2026",
+    "image": "assets/bip-2026-research-engine.jpeg",
+    "lien": "bip-international-2026.html"
+  },
+  {
+    "id": "afghan-rubab",
     "titre": "Création et mise en ligne du site web Afghan Rubab",
     "categorie": "Développement Web",
     "annee": "2025",
@@ -22,6 +31,7 @@ const projets = [
     "lien": ""
   },
   {
+    "id": "odyssee-tango",
     "titre": "Création et mise en ligne du site vitrine 3001 L'Odyssée d'un Tango",
     "categorie": "Développement Web",
     "annee": "2024",
@@ -29,6 +39,7 @@ const projets = [
     "lien": "https://www.3001-lodyssee-dun-tango.fr"
   },
   {
+    "id": "lumion-2023",
     "titre": "Lancement de produit Lumion 2023",
     "categorie": "Marketing & chef de projet",
     "annee": "2023",
@@ -36,6 +47,7 @@ const projets = [
     "lien": "http://www.lumion3d.fr"
   },
   {
+    "id": "neosol",
     "titre": "Refonte du site web Neosol : UX/UI, menu et SEO",
     "categorie": "Développement web",
     "annee": "2022",
