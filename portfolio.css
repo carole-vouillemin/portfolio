@@ -26,4 +26,24 @@ nav a[aria-current="page"] { color: var(--primary); }
 @media (max-width: 809px) {
   main { padding-top: 0; }
 }
-.swiper-wrapper::after { content: ""; flex: 0 0 max(0px, calc(100% - min(85%, 29rem) - 1rem)); }
+/* Reserve the sidebar column and keep the portfolio centred on wide screens. */
+@media (min-width: 1440px) {
+  body { max-width: 108rem; margin-inline: auto; }
+  .sticky-sidebar { left: max(18px, calc((100% - 108rem) / 2 + 18px)); }
+}
+.hero-area .hero-content-right { min-width: 0; }
+.hero-area .hero-content-bottom .hero-content p { max-width: 72ch; }
+.project-content h3 { overflow-wrap: anywhere; }
+@media (min-width: 1100px) {
+  .project-slider .swiper-wrapper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-header .project-slider-action-btn { display: none; }
+}
+@media (max-width: 1099px) {
+  .project-slider .swiper-wrapper::after { content: ""; flex: 0 0 max(0px, calc(100% - min(85%, 29rem) - 1rem)); }
+}
+.testimonial-slider .swiper-wrapper::after { content: ""; flex: 0 0 max(0px, calc(100% - min(85%, 29rem) - 1rem)); }
+@media (max-width: 600px) {
+  .hero-area .hero-img { height: clamp(15rem, 70vw, 22rem); }
+  .hero-area .hero-content-bottom .hero-content { padding: 1rem; }
+  .hero-area .hero-content-bottom .hero-map-wrap .hero-map-top { gap: .4rem; }
+}
