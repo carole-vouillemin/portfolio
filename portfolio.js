@@ -145,7 +145,7 @@ if (listeProjets) {
     });
     filtre.addEventListener('change', () => {
       page = 0;
-      afficherProjets();
+      afficherProjets(1);
     });
     afficherProjets();
   }
