@@ -64,6 +64,7 @@ nav a[aria-current="page"] { color: var(--primary); }
   color: #b9c9d4;
   font-size: .85rem;
 }
+.home-page .hero-img img { object-position: 43% 60%; }
 @media (max-width: 1439px) {
   .titre-liens-externes { margin-top: 0; text-align: center; }
 }
@@ -153,7 +154,7 @@ nav a[aria-current="page"] { color: var(--primary); }
   .home-page .hero-area .hero-img img {
     position: absolute;
     inset: 0;
-    object-position: center 35%;
+
   }
 }
 
@@ -316,3 +317,37 @@ nav a[aria-current="page"] { color: var(--primary); }
 .fiche-projet h2 { font-size: 1.4rem; }
 
 .fiche-projet .releve-lorawan img { max-width: 18rem; }
+
+.home-page .hero-content.common-box { display: flex; flex-direction: column; }
+.reperes-accueil {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem 1.5rem;
+  list-style: none;
+  margin: auto 0 0;
+  padding: .75rem 0 0;
+}
+.reperes-accueil a {
+  display: block;
+  height: 100%;
+  padding-top: .75rem;
+  border-top: 1px solid #324652;
+  color: #bac8d0;
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.reperes-accueil strong {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--heading);
+}
+.reperes-accueil a:is(:hover, :focus-visible) strong { color: var(--primary); }
+
+.langues-accueil {
+  margin-bottom: .75rem;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: #bac8d0;
+}
+.langues-accueil strong { color: var(--heading); }
+.langues-accueil a { color: inherit; text-decoration: underline; }
