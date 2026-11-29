@@ -26,11 +26,6 @@ nav a[aria-current="page"] { color: var(--primary); }
 @media (max-width: 809px) {
   main { padding-top: 0; }
 }
-/* Reserve the sidebar column and keep the portfolio centred on wide screens. */
-@media (min-width: 1440px) {
-  body { max-width: 108rem; margin-inline: auto; }
-  .sticky-sidebar { left: max(18px, calc((100% - 108rem) / 2 + 18px)); }
-}
 .hero-area .hero-content-right { min-width: 0; }
 .hero-area .hero-content-bottom .hero-content p { max-width: 72ch; }
 .project-content h3 { overflow-wrap: anywhere; }
@@ -46,4 +41,19 @@ nav a[aria-current="page"] { color: var(--primary); }
   .hero-area .hero-img { height: clamp(15rem, 70vw, 22rem); }
   .hero-area .hero-content-bottom .hero-content { padding: 1rem; }
   .hero-area .hero-content-bottom .hero-map-wrap .hero-map-top { gap: .4rem; }
+}
+
+/* On ultrawide monitors, use the extra column for projects beside the introduction. */
+@media (min-width: 2400px) {
+  .home-page .page-content-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+  .home-page .hero-area .custom-row { flex-direction: column; }
+  .home-page .hero-area .hero-img {
+    width: 100%;
+    height: clamp(20rem, 12vw, 32rem);
+  }
+  .home-page .hero-area .hero-img img { object-position: center 35%; }
 }
