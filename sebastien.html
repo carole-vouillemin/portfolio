@@ -37,25 +37,10 @@
 <body>
   <main class="terminal">
     <header><span>TERMINAL DE CAROLE</span><span>TRANSMISSION 01</span></header>
-    <section id="lock">
-      <p class="dim">&gt; CONNEXION ÉTABLIE...<br>&gt; IDENTITÉ RECHERCHÉE : SÉBASTIEN</p>
-      <h1>Accès protégé<span aria-hidden="true">_</span></h1>
-      <p>Salut Sébastien. Pour accéder à mes disponibilités, il va falloir résoudre une petite énigme. Tu reconnaîtras peut-être le sujet.</p>
-      <div class="challenge">
-        <p class="dim">&gt; CALCULE LE RESTE DE LA DIVISION EUCLIDIENNE :</p>
-        <p class="formula">(100 × sin(π / 2) + 10 × cos(π)) modulo 17</p>
-        <p class="dim">Angles en radians. Entre le résultat entier.</p>
-      </div>
-      <form id="access-form">
-        <label for="code">&gt; CODE D’ACCÈS :</label>
-        <div class="input-row"><input id="code" type="text" inputmode="numeric" autocomplete="off" required><button type="submit">VALIDER ↵</button></div>
-        <p id="error" class="error" role="status"></p>
-      </form>
-    </section>
-    <section id="availability" hidden>
-      <p class="dim">&gt; CODE ACCEPTÉ<br>&gt; DÉCHIFFREMENT TERMINÉ</p>
+    <section id="availability">
+      <p class="dim">&gt; CONNEXION ÉTABLIE<br>&gt; TRANSMISSION POUR SÉBASTIEN</p>
       <h1>Salut Sébastien !</h1>
-      <p>Bien joué. Voici mes disponibilités pour les sept prochains jours. Je suis libre toute la journée vendredi, samedi et dimanche.</p>
+      <p>Voici mes disponibilités pour les sept prochains jours. Je suis libre toute la journée vendredi, samedi et dimanche.</p>
       <h2>&gt; Choisis ton jour</h2>
       <form id="choice-form">
         <div id="days" class="days"></div>
@@ -68,16 +53,7 @@
     <footer>FIN DE TRANSMISSION // À TRÈS VITE ?</footer>
   </main>
   <script>
-    const accessForm = document.querySelector('#access-form');
     const days = document.querySelector('#days');
-    accessForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (document.querySelector('#code').value.trim() !== '5') {
-        document.querySelector('#error').textContent = '> CODE INCORRECT. NOUVEL ESSAI ?';
-        return;
-      }
-      document.querySelector('#lock').hidden = true;
-      document.querySelector('#availability').hidden = false;
       const today = new Date();
       const formatter = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
       // Midday in Paris avoids date changes while iterating through calendar days.
@@ -95,8 +71,12 @@
         const span = document.createElement('span'); span.textContent = text.charAt(0).toUpperCase() + text.slice(1) + ' — toute la journée';
         label.append(input, span); days.append(label);
       }
-      document.querySelector('#availability h1').focus({ preventScroll: true });
-    });
+      const flexible = document.createElement('label');
+      flexible.className = 'day';
+      const flexibleInput = document.createElement('input');
+      flexibleInput.type = 'radio'; flexibleInput.name = 'day'; flexibleInput.value = 'quand tu veux en faite'; flexibleInput.required = true;
+      const flexibleText = document.createElement('span'); flexibleText.textContent = 'Quand tu veux en faite';
+      flexible.append(flexibleInput, flexibleText); days.append(flexible);
     document.querySelector('#choice-form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const choice = document.querySelector('input[name="day"]:checked');
