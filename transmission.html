@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Transmission confidentielle</title>
+  <style>
+    :root { color-scheme: dark; font-family: 'Courier New', monospace; background: #10170e; color: #b6e99a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 32px 18px; display: grid; place-items: center; background: radial-gradient(ellipse at center, #263d20 0, #111a10 70%); }
+    body::after { content: ''; pointer-events: none; position: fixed; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgba(0,0,0,.13) 4px); z-index: 2; }
+    .terminal { width: min(100%, 760px); min-height: 560px; border: 2px solid #80b96c; padding: clamp(22px, 5vw, 48px); background: rgba(14, 28, 13, .94); box-shadow: 0 0 35px #0b1009, inset 0 0 70px #081107; text-shadow: 0 0 8px #80ca68; }
+    header { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #80b96c; padding-bottom: 15px; font-size: .75rem; letter-spacing: .12em; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.8rem); line-height: 1.15; margin: 46px 0 12px; text-transform: uppercase; }
+    h2 { font-size: 1.1rem; text-transform: uppercase; margin-top: 40px; }
+    p { line-height: 1.65; }
+    .dim { color: #83aa74; }
+    .challenge { border-left: 2px solid #9ed58b; padding: 4px 0 4px 20px; margin: 32px 0; }
+    .formula { font-size: clamp(1rem, 3.5vw, 1.35rem); overflow-wrap: anywhere; }
+    label { display: block; margin: 24px 0 10px; }
+    .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input { min-width: 0; flex: 1; background: #0c190c; border: 1px solid #80b96c; color: #d3ffc0; font: inherit; padding: 13px; }
+    button { cursor: pointer; font: inherit; font-weight: bold; color: #0d1b0c; background: #a7df90; border: 1px solid #a7df90; padding: 13px 18px; }
+    button:hover, button:focus-visible { background: #d2ffc0; }
+    input:focus-visible, button:focus-visible { outline: 2px solid #e3ffd7; outline-offset: 3px; }
+    .error { min-height: 1.6em; color: #f0c687; }
+    .days { display: grid; gap: 10px; margin: 24px 0; }
+    .day { display: flex; gap: 12px; align-items: center; margin: 0; border: 1px solid #648a57; padding: 15px; cursor: pointer; }
+    .day:has(input:checked) { background: #294528; border-color: #b6e99a; }
+    .day input { flex: none; width: 18px; height: 18px; accent-color: #a7df90; }
+    .status { min-height: 1.6em; }
+    footer { border-top: 1px solid #648a57; margin-top: 55px; padding-top: 15px; font-size: .75rem; letter-spacing: .08em; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="terminal">
+    <header><span>TERMINAL DE CAROLE</span><span>TRANSMISSION 01</span></header>
+    <section id="lock">
+      <p class="dim">&gt; CONNEXION ÉTABLIE...<br>&gt; IDENTITÉ RECHERCHÉE : SÉBASTIEN</p>
+      <h1>Accès protégé<span aria-hidden="true">_</span></h1>
+      <p>Salut Sébastien. Pour accéder à mes disponibilités, il va falloir résoudre une petite énigme. Tu reconnaîtras peut-être le sujet.</p>
+      <div class="challenge">
+        <p class="dim">&gt; CALCULE LE RESTE DE LA DIVISION EUCLIDIENNE :</p>
+        <p class="formula">(100 × sin(π / 2) + 10 × cos(π)) modulo 17</p>
+        <p class="dim">Angles en radians. Entre le résultat entier.</p>
+      </div>
+      <form id="access-form">
+        <label for="code">&gt; CODE D’ACCÈS :</label>
+        <div class="input-row"><input id="code" type="text" inputmode="numeric" autocomplete="off" required><button type="submit">VALIDER ↵</button></div>
+        <p id="error" class="error" role="status"></p>
+      </form>
+    </section>
+    <section id="availability" hidden>
+      <p class="dim">&gt; CODE ACCEPTÉ<br>&gt; DÉCHIFFREMENT TERMINÉ</p>
+      <h1>Salut Sébastien !</h1>
+      <p>Bien joué. Voici mes disponibilités pour les sept prochains jours. Je suis libre toute la journée vendredi, samedi et dimanche.</p>
+      <h2>&gt; Choisis ton jour</h2>
+      <form id="choice-form">
+        <div id="days" class="days"></div>
+        <button type="submit">COPIER MA RÉPONSE</button>
+      </form>
+      <p id="status" class="status" role="status"></p>
+      <p>Ensuite, <strong>send your answer by Discord</strong> 💬</p>
+      <p id="fallback" hidden></p>
+    </section>
+    <footer>FIN DE TRANSMISSION // À TRÈS VITE ?</footer>
+  </main>
+  <script>
+    const accessForm = document.querySelector('#access-form');
+    const days = document.querySelector('#days');
+    accessForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (document.querySelector('#code').value.trim() !== '5') {
+        document.querySelector('#error').textContent = '> CODE INCORRECT. NOUVEL ESSAI ?';
+        return;
+      }
+      document.querySelector('#lock').hidden = true;
+      document.querySelector('#availability').hidden = false;
+      const today = new Date();
+      const formatter = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
+      // Midday in Paris avoids date changes while iterating through calendar days.
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(today);
+      const part = (name) => Number(parts.find((item) => item.type === name).value);
+      const start = Date.UTC(part('year'), part('month') - 1, part('day'), 12);
+      for (let offset = 0; offset < 7; offset++) {
+        const date = new Date(start + offset * 86400000);
+        if (![5, 6, 0].includes(date.getUTCDay())) continue;
+        const text = formatter.format(date);
+        const label = document.createElement('label');
+        label.className = 'day';
+        const input = document.createElement('input');
+        input.type = 'radio'; input.name = 'day'; input.value = text; input.required = true;
+        const span = document.createElement('span'); span.textContent = text.charAt(0).toUpperCase() + text.slice(1) + ' — toute la journée';
+        label.append(input, span); days.append(label);
+      }
+      document.querySelector('#availability h1').focus({ preventScroll: true });
+    });
+    document.querySelector('#choice-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const choice = document.querySelector('input[name="day"]:checked');
+      if (!choice) return;
+      const message = `Salut Carole ! Je choisis ${choice.value} 😊`;
+      const fallback = document.querySelector('#fallback');
+      try {
+        await navigator.clipboard.writeText(message);
+        document.querySelector('#status').textContent = '> RÉPONSE COPIÉE. TU PEUX LA COLLER DANS DISCORD.';
+        fallback.hidden = true;
+      } catch {
+        document.querySelector('#status').textContent = '> COPIE CE MESSAGE ET ENVOIE-LE SUR DISCORD :';
+        fallback.textContent = message;
+        fallback.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
